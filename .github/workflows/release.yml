@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --title "MiniDisplay ${GITHUB_REF_NAME#v}" --generate-notes
+
+      - name: Bump Homebrew formula
+        env:
+          GH_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/$GITHUB_REPOSITORY/archive/refs/tags/$GITHUB_REF_NAME.tar.gz"
+          formula="repos/gustaferiksson/homebrew-tap/contents/Formula/minidisplay.rb"
+
+          sha256=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
+          gh api "$formula" -H "Accept: application/vnd.github.raw" > minidisplay.rb
+          sed -i -E "s|^  url \".*\"|  url \"$url\"|; s|^  sha256 \".*\"|  sha256 \"$sha256\"|" minidisplay.rb
+
+          gh api --method PUT "$formula" --silent \
+            -f message="minidisplay ${GITHUB_REF_NAME#v}" \
+            -f content="$(base64 -w0 minidisplay.rb)" \
+            -f sha="$(gh api "$formula" --jq .sha)"
