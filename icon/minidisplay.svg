@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efb08c"/>
+      <stop offset="1" stop-color="#9a4a28"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe2cf"/>
+      <stop offset="1" stop-color="#9a4a28"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9a78c"/>
+      <stop offset="0.45" stop-color="#f6e3d9"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="blur" color-interpolation-filters="sRGB" x="-40%" y="-200%" width="180%" height="500%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- App tile -->
+  <rect x="96" y="96" width="832" height="832" rx="196" fill="url(#tile)"/>
+  <rect x="99" y="99" width="826" height="826" rx="193" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6"/>
+
+  <!-- Stand: a neck that flares into a thin foot -->
+  <ellipse cx="512" cy="762" rx="176" ry="14" fill="#4a1d0b" fill-opacity="0.45" filter="url(#blur)"/>
+  <path d="M452 620H572L580 700C583 726 596 738 628 742Q640 744 640 752Q640 760 628 760H396Q384 760 384 752Q384 744 396 742C428 738 441 726 444 700Z" fill="url(#neck)"/>
+
+  <!-- Monitor -->
+  <rect x="236" y="264" width="552" height="376" rx="48" fill="#ffffff"/>
+  <rect x="264" y="292" width="496" height="320" rx="24" fill="url(#screen)"/>
+  <path d="M288 292H580L420 612H288A24 24 0 0 1 264 588V316A24 24 0 0 1 288 292Z" fill="#ffffff" fill-opacity="0.16"/>
+</svg>
